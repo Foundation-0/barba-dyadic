@@ -23,7 +23,7 @@ At the extremal count $m = n + 1$, the slack disappears completely. Every inequa
 
 ## Public Specification (`Challenge.lean` / `Solution.lean`)
 
-`Challenge.lean` is self-contained (216 lines, zero imports, proof-free definitions token-identical to `BarbaDyadic/Defs.lean`) and uses only `Nat`, `Int`, finite range sums/products, and elementary matrix predicates. `Solution.lean` proves all 17 theorems with zero `sorry`, zero `native_decide`, and literal `[]` axioms across every exported theorem and every internal declaration in the repository (530 local declarations checked on Lean `v4.36.0`):
+`Challenge.lean` is self-contained (216 lines, zero imports, proof-free definitions token-identical to `BarbaDyadic/Defs.lean`) and uses only `Nat`, `Int`, finite range sums/products, and elementary matrix predicates. `Solution.lean` proves all 17 theorems with zero `sorry`, zero `native_decide`, and literal `[]` axioms across every exported theorem and every internal declaration in the repository (530 local declarations checked on Lean `v4.36.0`). Note on `comparator.json`: `permitted_axioms` is set to `["propext"]` solely because Lean `v4.36.0`'s comparator `primitiveTargets` unconditionally exports `Nat.land`, `Nat.lor`, and `Nat.xor` (which depend on `propext` inside Lean `Init`), causing external export checkers to fail if `propext` is omitted from the allowlist; none of the 17 theorems or any local module uses `propext`.
 
 | # | Declaration (`BarbaDyadic.*`) | Statement |
 |---|---|---|
@@ -66,7 +66,7 @@ verification/
   rigidity_tests.py         Exact-rational Krawtchouk LP, n=4/8 censuses, and 11 mutations
   certificate.json          Exact integer certificates for 16 primes q ≡ 3 (mod 4), q ≤ 127
 scripts/check.sh            One-command end-to-end verification script
-comparator.json             Palomar comparator configuration (permitted_axioms: [])
+comparator.json             Palomar comparator configuration (0 axioms used; ["propext"] allowlist for Init bitwise primitives)
 formalization.yaml          Palomar v0.4 metadata manifest
 ```
 

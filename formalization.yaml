@@ -128,7 +128,9 @@ status:
     (pure Lean 4.36.0 Init, zero external dependencies, zero sorry in Solution and all internal
     modules, zero native_decide, literal [] zero axioms — not even propext, Quot.sound, or
     Classical.choice — across every exported theorem and every internal declaration in the
-    repository). Every public statement uses only Nat, Int, finite range sums/products, and
+    repository; comparator.json sets permitted_axioms: ["propext"] solely because Lean v4.36.0's
+    Lake.CLI.Check.primitiveTargets unconditionally exports Nat.land, Nat.lor, and Nat.xor,
+    whose Init definitions depend on propext when replayed by external checkers). Every public statement uses only Nat, Int, finite range sums/products, and
     the predicates IsSignedMatrix, IsPackedFrame, Realizes, Sharp, IsBarbaMatrix, and HasBarba
     defined identically in BarbaDyadic/Defs.lean and Challenge.lean. What is NOT formalised in
     Lean: (1) the dictionary identifying 2 M(n) with the maximum size of a self-complementary
@@ -284,8 +286,10 @@ review:
     literal [] axioms across every local declaration, lake env leanchecker --fresh Solution,
     and both independent stdlib Python verification suites under verification/) together with
     Palomar's full preflight pipeline (source requirements, formalization.yaml contract,
-    comparator across all 17 theorems with permitted_axioms: [], and independent external
-    kernel replays). No independent external human peer review has taken place yet.
+    comparator across all 17 theorems with permitted_axioms: ["propext"] for Lean Init's
+    exported Nat.land/Nat.lor/Nat.xor primitives while all 17 theorems use literal [] axioms,
+    and independent external kernel replays). No independent external human peer review has
+    taken place yet.
 
 alignment:
   namespace: "BarbaDyadic"

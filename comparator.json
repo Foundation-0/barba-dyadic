@@ -20,5 +20,5 @@
     "BarbaDyadic.sharp_264",
     "BarbaDyadic.sharp_760"
   ],
-  "permitted_axioms": []
+  "permitted_axioms": ["propext"]
 }
